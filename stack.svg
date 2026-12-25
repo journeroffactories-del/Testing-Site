@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" stroke="#141614" stroke-width="2.5" stroke-linejoin="round">
+<defs><path id="tile" d="M17 96 110 46 203 96 110 146Z"/><path id="rim" d="M17 96v12l93 50 93-50V96l-93 50Z"/></defs>
+<g transform="translate(0 60)"><use href="#rim" fill="#141614"/><use href="#tile" fill="#fff"/></g>
+<g transform="translate(0 31)"><use href="#rim" fill="#141614"/><use href="#tile" fill="#3AE40F"/></g>
+<use href="#rim" fill="#141614"/><use href="#tile" fill="#fff"/>
+<path d="M75 76h24V22h22v54h24l-35 36Z" fill="#3AE40F"/>
+<path d="M20 34h20m-10-10v20m145 154h24m-12-12v24" stroke-width="4"/>
+</svg>

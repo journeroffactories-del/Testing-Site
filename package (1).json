@@ -1,0 +1,10 @@
+{
+  "name": "mam-drop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MAM drop — digital asset downloader with complete admin console (Firebase + local demo sandbox)",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "npm test --prefix functions"
+  }
+}

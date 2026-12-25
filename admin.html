@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAM drop — Admin console</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg"><script type="module" src="admin.js"></script></head>
+<body>
+<header class="admin-top"><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" alt="">MAM drop</a><span class="sticker" style="margin-right:auto">ADMIN CONSOLE</span>
+<div class="links" style="flex-wrap:nowrap"><a href="index.html" class="button mini-btn" style="padding:8px 14px;min-height:40px">← View site</a><button id="adminOut" class="mini-btn" style="min-height:40px">Sign out</button></div></div></header>
+
+<main class="wrap" id="gateBox">
+<div class="section-card" style="max-width:640px;margin:60px auto;text-align:center">
+<div class="kicker" style="justify-content:center;text-align:center">MAM DROP · SECURE ZONE</div>
+<h2 style="font-size:34px;margin:14px 0 10px">Admin access</h2>
+<p id="notice" role="status" style="margin:10px 0 20px">Checking permissions…</p>
+<div class="links" style="justify-content:center">
+<button id="demoGateBtn" class="green" hidden>Switch to Demo Admin</button>
+<a href="index.html" class="button" id="gateHomeLink">Go to home &amp; sign in</a>
+</div></div>
+</main>
+
+<main class="wrap admin-shell" id="panel" hidden>
+<aside>
+<nav class="side-nav" id="sideNav">
+<span class="admin-nav-label">Control center</span>
+<button data-tab="overview" class="active">📊 Overview</button>
+<button data-tab="users">👥 Users</button>
+<button data-tab="downloads">📦 Downloads</button>
+<button data-tab="promos">🎟️ Promo codes</button>
+<button data-tab="tickets">🎧 Support inbox</button>
+<button data-tab="settings">⚙️ Site settings</button>
+<button data-tab="audit">🛡️ Audit log</button>
+</nav>
+<div class="side-card">
+<b>Signed in as</b>
+<p id="sideAdminEmail" style="overflow-wrap:anywhere;font-weight:700"></p>
+<p id="sideModeNote">Live database connection</p>
+</div>
+</aside>
+
+<div>
+<section class="admin-tab" id="tab-overview">
+<div class="panel-title"><div><div class="kicker">01 / OVERVIEW</div><h2>Command center</h2></div><span class="badge ok">LIVE SYNC</span></div>
+<div class="kpi-grid" id="stats"></div>
+<div class="section-card"><h3>Downloads — last 7 days</h3><div class="chart" id="chart"></div><div class="chart-labels" id="chartLabels"></div></div>
+<div class="section-card"><h3>Top downloaders</h3><div class="scroll" style="margin-bottom:0"><table><thead><tr><th>User</th><th>Downloads</th><th>Credits</th></tr></thead><tbody id="topUsers"></tbody></table></div></div>
+</section>
+
+<section class="admin-tab" id="tab-users" hidden>
+<div class="panel-title"><div><div class="kicker">02 / PEOPLE</div><h2>User management</h2></div><button class="mini-btn lime" id="exportUsers" type="button">Export users CSV</button></div>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search email or UID…" aria-label="Search users">
+<select id="userFilter" aria-label="Filter users"><option value="all">All users</option><option value="active">Active users</option><option value="admins">Admins</option><option value="banned">Banned</option><option value="withCredits">Has credits</option><option value="zeroCredits">Zero credits</option><option value="trial">Unused trial</option></select>
+<select id="userSort" aria-label="Sort users"><option value="newest">Newest first</option><option value="credits">Most credits</option><option value="downloads">Most downloads</option></select>
+</div>
+<div class="section-card" style="padding:12px 16px">
+<div class="toolbar" style="margin:0">
+<label class="check"><input type="checkbox" id="selectAllPage"> Select page</label>
+<span class="badge muted" id="selectedCount">0 selected</span>
+<input type="number" id="bulkAmount" value="5" min="1" max="10000" style="max-width:90px" aria-label="Bulk credit amount">
+<button type="button" class="mini-btn lime" id="bulkAdd">+ Credits</button>
+<button type="button" class="mini-btn" id="bulkBan">Ban</button>
+<button type="button" class="mini-btn" id="bulkRestore">Unban</button>
+</div></div>
+<div class="scroll"><table><thead><tr><th></th><th>Email / UID</th><th>Credits</th><th>Trial</th><th>Downloads</th><th>Status</th><th>Actions</th></tr></thead><tbody id="users"></tbody></table></div>
+<div class="pager" id="userPager"></div>
+</section>
+
+<section class="admin-tab" id="tab-downloads" hidden>
+<div class="panel-title"><div><div class="kicker">03 / LEDGER</div><h2>Downloads &amp; refunds</h2></div><button class="mini-btn lime" id="exportLogs" type="button">Export CSV</button></div>
+<div class="toolbar">
+<input id="logSearch" type="search" placeholder="Search link, user email or UID…" aria-label="Search downloads">
+<select id="logStatus" aria-label="Filter status"><option value="all">All statuses</option><option value="Completed">Completed</option><option value="Refunded">Refunded</option></select>
+<input type="date" id="logDate" aria-label="Filter by date" title="Filter by date">
+<button type="button" class="mini-btn" id="clearLogDate">Clear date</button>
+</div>
+<div class="scroll"><table><thead><tr><th>User email</th><th>Link</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="logs"></tbody></table></div>
+<div class="pager" id="logPager"></div>
+</section>
+
+<section class="admin-tab" id="tab-promos" hidden>
+<div class="panel-title"><div><div class="kicker">04 / GROWTH</div><h2>Promo codes</h2></div></div>
+<form class="section-card form-grid" id="promoForm">
+<label>Code<input id="pCode" type="text" maxlength="32" placeholder="e.g. LAUNCH50" required><span class="hint">3–32 letters, numbers, - or _ (auto-uppercased)</span></label>
+<label>Free credits granted<input id="pCredits" type="number" min="1" max="100000" value="5" required></label>
+<label>Max redemptions<input id="pMaxUses" type="number" min="1" max="1000000" value="100" required></label>
+<label>Expiry date (optional)<input id="pExpiry" type="date"></label>
+<label class="full">Internal note<input id="pNote" type="text" maxlength="200" placeholder="e.g. Instagram giveaway pack"></label>
+<label class="check"><input type="checkbox" id="pActive" checked> Active immediately</label>
+<div class="full"><button class="green" type="submit">Save promo code</button> <small style="margin-left:8px">Tip: demo code <b>MAM10</b> gives 5 credits on the user side.</small></div>
+</form>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Credits</th><th>Used / Max</th><th>Expiry</th><th>Note</th><th>Status</th><th>Actions</th></tr></thead><tbody id="promos"></tbody></table></div>
+</section>
+
+<section class="admin-tab" id="tab-tickets" hidden>
+<div class="panel-title"><div><div class="kicker">05 / SUPPORT</div><h2>Support inbox</h2></div><span class="badge warn" id="openTicketBadge">0 open</span></div>
+<div class="toolbar"><select id="ticketFilter" aria-label="Filter tickets"><option value="all">All tickets</option><option value="open">Open</option><option value="replied">Replied</option><option value="closed">Closed</option></select></div>
+<div id="ticketList"></div>
+</section>
+
+<section class="admin-tab" id="tab-settings" hidden>
+<div class="panel-title"><div><div class="kicker">06 / CONFIG</div><h2>Site settings</h2></div><button class="mini-btn" id="reloadSettings" type="button">Reload from database</button></div>
+<form class="section-card form-grid" id="settingsForm">
+<div class="switch-row full"><b>📣 Show announcement banner</b><label class="check"><input type="checkbox" id="sAnnouncementOn"> Visible</label></div>
+<label class="full">Announcement text<input id="sAnnouncement" type="text" maxlength="200" placeholder="🎉 Festival offer — extra 20% credits this weekend!"></label>
+<div class="switch-row full" style="background:#fff6f6"><b>🛠️ Maintenance mode (pauses new downloads)</b><label class="check"><input type="checkbox" id="sMaintenance"> Enabled</label></div>
+<div class="switch-row"><b>🎁 Free sign-up bonus</b><label class="check"><input type="checkbox" id="sSignupBonus"> Enabled</label></div>
+<label>Starter trial credits<input id="sSignupCredits" type="number" min="0" max="50" value="1"></label>
+<label>Pro pack credit count<input id="sProCredits" type="number" min="1" max="10000" value="10"></label>
+<label>Pro price label<input id="sProPriceText" type="text" maxlength="80" placeholder="Ask for current pricing"></label>
+<label>Custom card text<input id="sCustomPriceText" type="text" maxlength="80" placeholder="Let’s talk"></label>
+<label>Telegram community URL<input id="sTelegram" type="url" placeholder="https://t.me/yourgroup"></label>
+<label>Public support email<input id="sSupportEmail" type="email" placeholder="support@mamdrop.com"></label>
+<div class="full"><button class="green" type="submit">Save site settings</button><p style="font-size:12px;margin:10px 0 0">Saved to <code>settings/public</code> in Realtime Database — changes appear instantly on the homepage. Leave sensitive secrets out of public settings.</p></div>
+</form>
+</section>
+
+<section class="admin-tab" id="tab-audit" hidden>
+<div class="panel-title"><div><div class="kicker">07 / SECURITY</div><h2>Audit log</h2></div><button class="mini-btn lime" id="exportAudit" type="button">Export CSV</button></div>
+<div class="toolbar"><input id="auditFilter" type="search" placeholder="Filter by admin, action or target…"></div>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="auditLogs"></tbody></table></div>
+</section>
+</div>
+</main>
+
+<dialog id="userModal" class="wide"><button class="close" aria-label="Close">×</button><h2 id="umTitle">User details</h2>
+<div class="meta-grid" id="umMeta"></div>
+<div class="links" style="margin:12px 0"><button class="mini-btn" id="umRoleBtn" type="button">Promote to admin</button><button class="mini-btn" id="umCopyUid" type="button">Copy UID</button></div>
+<h3>Download history</h3>
+<div class="scroll" style="margin-bottom:0"><table><thead><tr><th>Date</th><th>Link</th><th>Status</th><th>Refund</th></tr></thead><tbody id="umHistory"></tbody></table></div>
+</dialog>
+</body></html>
